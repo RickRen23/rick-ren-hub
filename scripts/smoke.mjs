@@ -43,6 +43,16 @@ async function open(page, path) {
   await page.waitForTimeout(700);
 }
 
+async function revealAll(page) {
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let top = 0; top < height; top += 600) {
+    await page.evaluate((y) => window.scrollTo(0, y), top);
+    await page.waitForTimeout(70);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(500);
+}
+
 await fs.mkdir(SHOTS, { recursive: true });
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 const context = await browser.newContext({
@@ -157,7 +167,28 @@ try {
   check((await page.locator(".prose img").count()) === 3, "topology figures render");
 
   await open(page, "/about/");
-  check((await page.locator(".about-facts").innerText()).includes("Advanced Calculus"), "About identifies current study");
+  const aboutText = (await page.locator("body").innerText()).toLowerCase();
+  check(
+    aboutText.includes("tensor rank of multi-form w tensors") &&
+      aboutText.includes("in preparation") &&
+      aboutText.includes("awaiting"),
+    "About lists current research, papers in preparation, and the awaiting DRP",
+  );
+  check(
+    aboutText.includes("university of toronto") &&
+      aboutText.includes("beijing national day school") &&
+      aboutText.includes("math aa hl"),
+    "About lists education and IBDP coursework",
+  );
+  check(
+    aboutText.includes("teichmüller theory") &&
+      aboutText.includes("rkhs") &&
+      aboutText.includes("actor–critic"),
+    "About lists broader interests",
+  );
+  check((await overflow(page)) <= 1, "desktop About has no horizontal overflow");
+  await revealAll(page);
+  await page.screenshot({ path: `${SHOTS}/hub-about-1440.png`, fullPage: true });
   await open(page, "/contact/");
   check((await page.locator('a[href^="mailto:"], form').count()) === 0, "contact page has no email or mail form");
 

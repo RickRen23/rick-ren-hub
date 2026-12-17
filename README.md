@@ -92,7 +92,7 @@ public/           images, OG card, favicon, .nojekyll
   `title`, `description`, `date`, and `tags`; an optional Chinese epigraph can
   be included in the body.
 - **Notebook previews:** edit the curated excerpts in `src/content/notes.ts`.
-  These power the home/About readers, `/notes/`, related entries, and search.
+  These power the `/notes/` readers, related entries, and search.
   Excerpts are stored locally; editing the separate Quartz notebook does not
   automatically update them. Keep source and section URLs accurate.
 - **Gallery:** edit `src/content/gallery.ts`; current files live in
@@ -116,9 +116,12 @@ public/           images, OG card, favicon, .nojekyll
   marks, not prose. The old `/atlas/` URL redirects to `/#atlas`.
 - **Contact:** no email address or mail form is displayed. The contact page
   links to the public notebook and GitHub, configured in `src/content/site.ts`.
-- **About:** the current study is Advanced Calculus; DRP reading is prospective,
-  on characteristic classes and *Taming of the Mapping Class Group*. There are
-  no invented projects or research affiliations.
+- **About:** the academic profile lives in `src/content/academics.ts`: current
+  research, papers in preparation, the awaiting DRP, education and IBDP
+  coursework, languages and tools, and broader mathematical and CS interests.
+  Edit the data there; the page renders research groups, education cards, and
+  interest columns from it.
+
 ### Regenerating the ζ(s) gallery image
 
 The checked-in image and JSON are enough to build. To regenerate them:
@@ -183,8 +186,8 @@ root site, leave `NEXT_PUBLIC_BASE_PATH` unset and update `siteConfig.url`.
 
 - Interactive components include the theme panel, search, starfield,
   clock/moon, gallery, notebook readers, reading progress, the Riemann surface,
-  the Atlas WebGL sequence, and the Advanced Calculus landscape. The home page
-  itself is a single scroll: hero → the map → Riemann surface → Atlas → coda.
+  and the Atlas WebGL sequence. The home page itself is a single scroll:
+  hero → the map → Riemann surface → Atlas → coda.
 - The night/day/blue-hour themes persist in `localStorage` under `rr-theme`.
 - Motion respects `prefers-reduced-motion`; the starfield becomes a still field
   and reveals stay visible.

@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import NotebookPreview from "@/components/NotebookPreview";
-import RelatedNote from "@/components/RelatedNote";
+import {
+  academicDetails,
+  educationEntries,
+  interestGroups,
+  researchGroups,
+} from "@/content/academics";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Rick Ren — studying Advanced Calculus and preparing for DRP reading on characteristic classes and mapping class groups.",
+    "Rick Ren — mathematics and computer science at the University of Toronto. Research, coursework, and broader interests.",
   alternates: { canonical: "/about/" },
 };
 
@@ -20,59 +24,106 @@ export default function AboutPage() {
           Always another <em>why</em>.
         </h1>
         <p className="page-lede">
-          我是 Rick Ren。我喜欢追问一个结论为什么成立。I&apos;m a mathematics student
-          working through Advanced Calculus, with a growing interest in the structures behind the proofs.
+          我是 Rick Ren，多伦多大学数学与计算机科学本科生。I work on questions in
+          mathematics, logic, and code — and on making the structure behind an answer
+          unavoidable.
         </p>
       </header>
 
-      <section className="section" aria-labelledby="about-story">
-        <div className="shell about-grid about-grid-notebook">
+      <section className="section profile-section" aria-labelledby="about-research">
+        <div className="shell">
           <Reveal>
-            <NotebookPreview initialNoteId="compactness" />
+            <div className="profile-head">
+              <p className="eyebrow">Research</p>
+              <h2 id="about-research">The work in progress.</h2>
+            </div>
+            <div className="research-grid">
+              {researchGroups.map((group) => (
+                <article className="research-group" key={group.label}>
+                  <p className="research-label">{group.label}</p>
+                  <ul className="research-list" role="list">
+                    {group.items.map((item) => (
+                      <li className="research-item" key={item.title}>
+                        <h3 className="research-title">{item.title}</h3>
+                        {item.meta ? (
+                          <p className="research-meta">{item.meta}</p>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
           </Reveal>
-          <Reveal className="about-copy" delay={80}>
-            <p className="eyebrow">On my desk</p>
-            <h2 id="about-story">Definitions, then the difficult questions.</h2>
-            <p>
-              My current study is Advanced Calculus: limits, continuity, compactness, and the
-              passage from the real line to normed spaces. I like the point where a familiar
-              theorem stops working and its hidden assumptions become visible.
-            </p>
-            <p>
-              I&apos;m also preparing to join a Directed Reading Program (DRP). The prospective
-              reading topics are characteristic classes and <em>Taming of the Mapping Class Group</em>.
-              This is the next direction I&apos;m getting ready to explore.
-            </p>
-            <p>
-              I keep a public notebook to make the reasoning explicit. A proof outline,
-              a counterexample, or an unfinished question can be a useful page in its own right.
-            </p>
-            <dl className="about-facts">
-              <div>
-                <dt>Currently studying</dt>
-                <dd>Advanced Calculus</dd>
-              </div>
-              <div>
-                <dt>Preparing for</dt>
-                <dd>DRP · Characteristic classes / Taming of the Mapping Class Group</dd>
-              </div>
-              <div>
-                <dt>Working in public</dt>
-                <dd><Link href="/notes/">Rick&apos;s Math Note — proofs, problems, and revisions ↗</Link></dd>
-              </div>
+        </div>
+      </section>
+
+      <section className="section profile-section" aria-labelledby="about-education">
+        <div className="shell">
+          <Reveal>
+            <div className="profile-head">
+              <p className="eyebrow">Academics</p>
+              <h2 id="about-education">Education &amp; academic interests.</h2>
+            </div>
+            <div className="edu-grid">
+              {educationEntries.map((entry, index) => (
+                <article className="edu-card" key={entry.school}>
+                  <p className="edu-index">0{index + 1}</p>
+                  <h3 className="edu-school">{entry.school}</h3>
+                  <p className="edu-degree">{entry.degree}</p>
+                  {entry.dates ? <p className="edu-date">{entry.dates}</p> : null}
+                  {entry.courses ? (
+                    <ul
+                      className="edu-courses"
+                      role="list"
+                      aria-label={`${entry.school} coursework`}
+                    >
+                      {entry.courses.map((course) => (
+                        <li key={course}>{course}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+            <dl className="academic-grid">
+              {academicDetails.map((item) => (
+                <div className="academic-detail" key={item.label}>
+                  <dt>{item.label}</dt>
+                  <dd>{item.detail}</dd>
+                </div>
+              ))}
             </dl>
           </Reveal>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="about-reading">
-        <div className="shell about-copy">
-          <p className="eyebrow">A place to start</p>
-          <h2 id="about-reading">Three pages from the notebook.</h2>
-          <p>The best introduction to how I think is a piece of the work itself.</p>
-          <RelatedNote noteId="normed-spaces" />
-          <RelatedNote noteId="compactness" />
-          <RelatedNote noteId="analysis-problems" />
+      <section className="section profile-section" aria-labelledby="about-interests">
+        <div className="shell">
+          <Reveal>
+            <div className="profile-head">
+              <p className="eyebrow">Broader interests</p>
+              <h2 id="about-interests">The questions that stay.</h2>
+            </div>
+            <div className="interests-grid">
+              {interestGroups.map((group) => (
+                <article className="interest-group" key={group.title}>
+                  <p className="interest-numeral" aria-hidden="true">
+                    {group.numeral}
+                  </p>
+                  <h3>{group.title}</h3>
+                  <dl className="interest-list">
+                    {group.items.map((item) => (
+                      <div className="interest-item" key={item.name}>
+                        <dt>{item.name}</dt>
+                        {item.detail ? <dd>{item.detail}</dd> : null}
+                      </div>
+                    ))}
+                  </dl>
+                </article>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 

@@ -38,8 +38,8 @@ export function getSearchItems(): SearchItem[] {
     },
     {
       title: "About",
-      description: "Mathematics, logic, AI, and the long way around.",
-      keywords: "Advanced Calculus DRP Directed Reading Program characteristic classes Taming of the Mapping Class Group",
+      description: "Research, education, coursework, and broader interests in mathematics and computer science.",
+      keywords: "University of Toronto research tensor rank power sums prime gaps characteristic classes DRP Teichmüller topology Kähler RKHS AI agents Python Java LaTeX Beijing National Day School IBDP",
       href: "/about/",
       type: "page",
     },

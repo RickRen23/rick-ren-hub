@@ -18,7 +18,10 @@ export default function Hero() {
       <p className="hero-chinese">不问如何，先问为何。</p>
       <p className="hero-sub">ask not How, but Why</p>
 
-      <p className="hero-current">Currently studying <strong>Advanced Calculus</strong>.<br />Preparing for a DRP on characteristic classes &amp; mapping class groups.</p>
+      <p className="hero-current">
+        Mathematics &amp; computer science at the <strong>University of Toronto</strong>.<br />
+        Research: tensor rank, power sums, prime gaps, and characteristic classes.
+      </p>
 
       <div className="hero-index-cue">
         <span className="hero-index-rule" aria-hidden="true" />

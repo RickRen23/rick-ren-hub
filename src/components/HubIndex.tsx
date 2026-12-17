@@ -102,7 +102,7 @@ export default function HubIndex() {
           label: "About",
           href: "/about/",
           meta: "The longer version",
-          description: "Logic, mathematics, code, and the habits that hold them together.",
+          description: "Research, education, coursework, and the questions that stay.",
         },
         {
           index: next(),
