@@ -81,8 +81,8 @@ try {
 
   const links = await visibleLinks(page);
   check(links.length <= 15, "home page exposes at most fifteen visible links");
-  check(links.length === 12, "home page exposes exactly twelve direct links");
-  check(new Set(links.map((link) => link.href)).size === links.length, "home page links are unique");
+  check(links.length === 13, "home page exposes thirteen links: twelve map entries plus the hero About preview");
+  check(new Set(links.map((link) => link.href)).size === 12, "the map keeps twelve unique destinations");
   const groups = await page.evaluate(() =>
     [...document.querySelectorAll(".hub-group")].map((group) => ({
       title: group.querySelector("h3")?.textContent ?? "",
@@ -92,7 +92,11 @@ try {
   check(JSON.stringify(groups.map((group) => group.count)) === "[4,4,1,3]", "map groups expose 4 / 4 / 1 / 3 direct links");
   check((await page.locator("header a[href]").count()) === 0, "home header adds no links");
   check((await page.locator("footer a[href]").count()) === 0, "home footer adds no links");
-  check((await page.locator(".hero a[href]").count()) === 0, "home hero adds no links");
+  const heroAbout = page.locator(".hero-about-preview");
+  check((await heroAbout.count()) === 1, "hero shows a visible About preview");
+  check((await heroAbout.getAttribute("href"))?.endsWith("/about/"), "hero About preview opens the full About page");
+  check((await heroAbout.innerText()).toLowerCase().includes("tensor rank"), "hero About preview carries real About content");
+  check((await page.locator(".hero a[href]").count()) === 1, "hero adds only the About preview link");
   check(links.every((link) => link.href && link.href !== "/" && link.href !== "#"), "every map link is a real destination");
   check(links.some((link) => link.href === "https://rickren23.github.io/Rick-s-Math-Note/"), "the math notebook is one direct link");
   check(links.filter((link) => link.href?.includes("/writing/")).length === 4, "all four essays sit in the map");
@@ -103,6 +107,9 @@ try {
   check(links.filter((link) => link.external).every((link) => link.href?.startsWith("http")), "external map links stay external");
   check((await overflow(page)) <= 1, "desktop home has no horizontal overflow");
   await page.screenshot({ path: `${SHOTS}/hub-home-1440.png`, fullPage: true });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${SHOTS}/hub-hero-1440.png`, fullPage: false });
 
   await page.locator("#index").scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
@@ -199,7 +206,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, "/");
   const mobileLinks = await visibleLinks(page);
-  check(mobileLinks.length === 12, "mobile home keeps all twelve direct links");
+  check(mobileLinks.length === 13, "mobile home keeps the map and the hero About preview");
   check((await page.locator("header button", { hasText: "Open menu" }).count()) === 0, "mobile home has no nested menu to open");
   check((await overflow(page)) <= 1, "mobile home has no horizontal overflow");
   await page.screenshot({ path: `${SHOTS}/hub-home-390.png`, fullPage: true });

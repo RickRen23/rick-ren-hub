@@ -3,8 +3,9 @@
 Live site: <https://rickren23.github.io/rick-ren-hub/>
 
 A single-page hub in a mathematical key. The home page opens with the hero and
-then puts all **twelve** direct destinations in one visible index — no link that
-only leads to another index, no hidden navigation layer. The same page carries
+then puts all **twelve** map destinations in one visible index — plus a
+prominent **About preview** in the hero, for thirteen visible links in total. No
+link only leads to another index, and there is no hidden navigation layer. The same page carries
 the `log z` Riemann surface and the text-free Atlas of four moving forms; the
 essay, gallery, about, contact and archive routes remain available as direct
 links from the map. Built as a fully static site so it can live on GitHub Pages
@@ -55,9 +56,10 @@ npm install --prefix .tmp/pw --cache .npm-cache --no-audit --no-fund --no-save p
 npm run smoke
 ```
 
-It checks that the home page exposes at most fifteen links (currently twelve),
-that every map link points straight at its destination, that the header, footer
-and hero add no navigation links, theme switch, search, the 3D Riemann surface
+It checks that the home page exposes at most fifteen links (currently thirteen:
+twelve in the map plus the hero About preview), that every map link points
+straight at its destination, that the header and footer add no navigation links
+and the hero adds only the About preview, theme switch, search, the 3D Riemann surface
 (render, orbit, pause/play, reset, reduced-motion start state), the four home-page
 Atlas WebGL scenes and their no-copy rules, gallery lightbox, topology figures,
 reduced motion, and horizontal overflow at 1440 / 768 / 390 / 320 px.
@@ -83,8 +85,9 @@ public/           images, OG card, favicon, .nojekyll
   essays, gallery, GitHub, about, contact), their order, and their group copy
   live in `src/components/HubIndex.tsx`. Keep the rendered link count at
   fifteen or fewer. A new direct link needs a row there, not a menu entry.
-- **Hero:** a static title, tagline, current study and a non-interactive pointer
-  down to the map. It intentionally carries no links; edit the static copy in
+- **Hero:** a static title, tagline, current study, a non-interactive pointer
+  down to the map, and one prominent About preview card linking to `/about/`.
+  The card is the only hero link; keep the total at fifteen or fewer. Edit it in
   `src/components/Hero.tsx`.
 - **Header and footer:** only search, theme and the home wordmark. Keep navigation
   out of them so the map stays the single source of truth.
