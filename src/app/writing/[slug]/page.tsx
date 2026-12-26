@@ -72,7 +72,7 @@ export default async function PostPage({ params }: PageProps) {
             components={{
               h2: ({ children, id }) => (
                 <>
-                  {post.slug === "a-small-map-of-the-shape-of-space" && id === "the-hole-is-not-a-thing" ? <RelatedNote noteId="normed-spaces" /> : null}
+                  {post.slug === "a-small-map-of-the-shape-of-space" && id === "the-hole-is-not-a-thing" ? <RelatedNote noteId="gl-qr" /> : null}
                   <h2 id={id}>{children}</h2>
                 </>
               ),
@@ -88,8 +88,6 @@ export default async function PostPage({ params }: PageProps) {
             {post.content}
           </ReactMarkdown>
         </article>
-
-        {post.slug === "the-long-way-around" ? <RelatedNote noteId="analysis-problems" /> : null}
 
         <div className="article-footer">
           <TagList tags={post.tags} />

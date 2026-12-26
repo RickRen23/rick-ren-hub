@@ -21,7 +21,7 @@ export const gallery: GalleryVisual[] = [
     description: "Each thread is a circle. Any two are linked, yet none of them meet. These are stereographic projections of fibers on the three-sphere — a glimpse of four-dimensional geometry.",
     alt: "Luminous turquoise, violet, and rose circles weaving through one another in a projection of Hopf fibers",
     kind: "Computed geometry", credit: "Computed for this site", license: "Original rendering",
-    sourceUrl: "https://en.wikipedia.org/wiki/Hopf_fibration", sourceLabel: "Explore the idea", noteId: "normed-spaces",
+    sourceUrl: "https://en.wikipedia.org/wiki/Hopf_fibration", sourceLabel: "Explore the idea",
   },
   {
     id: "trefoil-knot", src: "/images/gallery/trefoil-knot.webp",
@@ -29,7 +29,7 @@ export const gallery: GalleryVisual[] = [
     description: "Follow one strand and you return to where you began. The simplest nontrivial knot cannot be undone without cutting it. Its apparent crossings are part of the view, not intersections in space.",
     alt: "An iridescent wire mesh tube tied into a trefoil knot against a dark blue field",
     kind: "Computed geometry", credit: "Computed for this site", license: "Original rendering",
-    sourceUrl: "https://en.wikipedia.org/wiki/Trefoil_knot", sourceLabel: "Explore the idea", noteId: "normed-spaces",
+    sourceUrl: "https://en.wikipedia.org/wiki/Trefoil_knot", sourceLabel: "Explore the idea",
   },
   {
     id: "chalkboard-formulas", src: "/images/gallery/chalkboard-formulas.webp",

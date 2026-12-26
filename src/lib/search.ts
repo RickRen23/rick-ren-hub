@@ -32,7 +32,8 @@ export function getSearchItems(): SearchItem[] {
     },
     {
       title: "Notes",
-      description: "Advanced Calculus: selected pages from Rick's working mathematics notebook.",
+      description: "Selected pages from Rick's working mathematics notebook: Egoroff's theorem, little-o asymptotics, and the smooth decomposition of GL(n).",
+      keywords: "MAT357 MAT158 CSC240 measure theory uniform convergence Egoroff little-o asymptotics QR decomposition GL_n diffeomorphism 笔记",
       href: "/notes/",
       type: "page",
     },

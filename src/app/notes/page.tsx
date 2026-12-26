@@ -5,7 +5,7 @@ import { ArrowUpRight } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "Notes",
-  description: "Selected pages from Rick's mathematics notebook: Advanced Calculus, compactness, normed spaces, and problems worth staying with.",
+  description: "Selected pages from Rick's mathematics notebook: measure theory, asymptotic order, and the smooth geometry of GL(n).",
   alternates: { canonical: "/notes/" },
 };
 
@@ -15,7 +15,7 @@ export default function NotesPage() {
       <header className="page-hero shell">
         <p className="eyebrow page-kicker">The working notebook</p>
         <h1 className="page-title">Follow the <em>reasoning</em>.</h1>
-        <p className="page-lede">Definitions, proofs, counterexamples, and the questions between them. A few pages from my Advanced Calculus notes, with room to read before following a link.</p>
+        <p className="page-lede">Definitions, proofs, counterexamples, and the questions between them. Three pages from the notebook — measure theory, asymptotic order, and a global diffeomorphism — with room to read before following a link.</p>
         <a className="text-button notes-home-link" href={notebookUrl} target="_blank" rel="noreferrer">Explore the full notebook <ArrowUpRight width={15} height={15} /></a>
       </header>
       <section className="section" aria-label="Selected mathematical notes">

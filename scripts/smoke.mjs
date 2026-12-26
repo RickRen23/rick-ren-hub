@@ -99,6 +99,13 @@ try {
   check((await page.locator(".hero a[href]").count()) === 1, "hero adds only the About preview link");
   check(links.every((link) => link.href && link.href !== "/" && link.href !== "#"), "every map link is a real destination");
   check(links.some((link) => link.href === "https://rickren23.github.io/Rick-s-Math-Note/"), "the math notebook is one direct link");
+  check(links.some((link) => link.href?.includes("/mat357/egoroff")), "Egoroff's theorem is in the math map");
+  check(links.some((link) => link.href?.includes("/csc240/little-o-and-strict-asymptotic-order")), "the little-o note is in the math map");
+  check(links.some((link) => link.href?.includes("/mat158/gl_qr_diffeomorphism")), "the GL(n) note is in the math map");
+  check(
+    !links.some((link) => /normed-spaces|exploring-the-definition-of-compactness|midterm-1-revision/.test(link.href ?? "")),
+    "retired notebook excerpts are no longer linked from the home map",
+  );
   check(links.filter((link) => link.href?.includes("/writing/")).length === 4, "all four essays sit in the map");
   check(links.some((link) => link.href?.endsWith("/gallery/")), "the gallery is one direct link");
   check(links.some((link) => link.href === "https://github.com/rickren23"), "GitHub is one direct link");
@@ -128,11 +135,32 @@ try {
   await page.getByRole("textbox", { name: "Search" }).fill("Atlas");
   await page.waitForTimeout(250);
   check((await page.locator('.search-result[href*="/#atlas"]').count()) > 0, "search finds the Atlas on the home page");
-  await page.getByRole("textbox", { name: "Search" }).fill("Compactness");
+  await page.getByRole("textbox", { name: "Search" }).fill("Egoroff");
   await page.waitForTimeout(250);
-  check((await page.locator(".search-result").count()) > 0, "search still finds notebook excerpts");
+  check((await page.locator('.search-result[href*="/notes/#note-egoroff"]').count()) > 0, "search finds the curated Egoroff excerpt");
   await page.keyboard.press("Escape");
   check((await page.locator("dialog.search-dialog").count()) === 0, "search closes with Escape");
+
+  await open(page, "/notes/");
+  const noteTitles = await page.locator(".notebook-preview h3").allInnerTexts();
+  check(noteTitles.length === 3, "notes page shows three curated excerpts");
+  check(
+    JSON.stringify(noteTitles) ===
+      JSON.stringify(["Egoroff's Theorem", "Does Big-O without Theta imply little-o?", "The Diffeomorphism Decomposition of GL(n)"]),
+    "notes page shows the new mathematics, logic, and geometry selections",
+  );
+  const notesText = await page.locator("body").innerText();
+  check(
+    !/From the Real Line to Normed Spaces|Midterm 1 revision|Exploring the definition of Compactness/.test(notesText),
+    "notes page no longer shows the retired excerpts",
+  );
+  check((await page.locator(".notebook-source").evaluateAll((links) => links.every((link) => link.href.startsWith("https://rickren23.github.io/Rick-s-Math-Note/")))), "every curated excerpt links back to the notebook");
+  const firstNote = page.locator(".notebook-preview").first();
+  await firstNote.getByRole("button", { name: "Expand", exact: true }).click();
+  await page.locator(".notebook-dialog[open]").waitFor();
+  check((await page.locator(".notebook-dialog[open] h2").innerText()) === "Egoroff's Theorem", "expanded note reader shows the selected excerpt");
+  await page.keyboard.press("Escape");
+  check((await page.locator(".notebook-dialog[open]").count()) === 0, "expanded note reader closes with Escape");
 
   await open(page, "/");
   const riemann = page.locator("#riemann-surface");
@@ -172,6 +200,7 @@ try {
   await open(page, "/writing/a-small-map-of-the-shape-of-space/");
   check((await page.locator(".prose h2").count()) > 0, "article prose renders headings");
   check((await page.locator(".prose img").count()) === 3, "topology figures render");
+  check((await page.locator('.related-note a[href*="gl_qr_diffeomorphism"]').count()) === 1, "topology essay points to the GL(n) note instead of a retired excerpt");
 
   await open(page, "/about/");
   const aboutText = (await page.locator("body").innerText()).toLowerCase();
@@ -216,7 +245,7 @@ try {
 
   for (const width of [768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ["/", "/gallery/", "/about/", "/contact/"]) {
+    for (const route of ["/", "/notes/", "/gallery/", "/about/", "/contact/"]) {
       await open(page, route);
       check((await overflow(page)) <= 1, `${route} has no horizontal overflow at ${width}px`);
     }
