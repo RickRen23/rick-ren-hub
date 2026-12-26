@@ -98,7 +98,7 @@ public/           images, OG card, favicon, .nojekyll
   These power the `/notes/` readers, related entries, and search.
   Excerpts are stored locally; editing the separate Quartz notebook does not
   automatically update them. The current selection is Egoroff's theorem
-  (MAT357), strict asymptotic order (CSC240), and the diffeomorphism
+  (MAT357), normed spaces and compactness (MAT158), and the diffeomorphism
   decomposition of GL(n) (MAT158). Keep source and section URLs accurate.
 - **Gallery:** edit `src/content/gallery.ts`; current files live in
   `public/images/gallery/`. Run `python scripts/generate_gallery.py` to regenerate

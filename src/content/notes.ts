@@ -20,8 +20,8 @@ export const notebookUrl = "https://rickren23.github.io/Rick-s-Math-Note/";
 
 // Curated excerpts from Rick's published notebook. Keep the notebook as the
 // canonical source; these small, local excerpts also work without a live embed.
-// Current selection: Egoroff's theorem (MAT357), strict asymptotic order
-// (CSC240), and the diffeomorphism decomposition of GL(n) (MAT158).
+// Current selection: Egoroff's theorem (MAT357), normed spaces and
+// compactness (MAT158), and the diffeomorphism decomposition of GL(n).
 export const notebookNotes: NotebookNote[] = [
   {
     id: "egoroff",
@@ -46,28 +46,25 @@ export const notebookNotes: NotebookNote[] = [
     ],
   },
   {
-    id: "little-o",
-    title: "Does Big-O without Theta imply little-o?",
-    description: "Big-O minus Theta is not little-o. The difference is one quantifier — and a ratio that can keep returning to 1.",
-    course: "CSC240",
-    date: "2026-12-26",
-    tags: ["Asymptotic Analysis", "CSC240", "logic", "quantifiers", "little-o", "渐近分析", "量词"],
-    sourceUrl: `${notebookUrl}csc240/little-o-and-strict-asymptotic-order`,
-    sectionUrl: `${notebookUrl}csc240/little-o-and-strict-asymptotic-order`,
+    id: "normed-spaces",
+    title: "From the Real Line to Normed Spaces",
+    description: "What survives when analysis leaves the real line — and why compactness has to come with us.",
+    course: "MAT158",
+    date: "2026-11-07",
+    tags: ["Advanced Calculus", "analysis", "topology", "compactness", "infinite dimension", "紧致性", "无限维"],
+    sourceUrl: `${notebookUrl}mat158/from-the-real-line-to-normed-spaces`,
+    sectionUrl: `${notebookUrl}mat158/from-the-real-line-to-normed-spaces#16-the-package-unpacked`,
     blocks: [
-      { kind: "heading", text: "The temptation" },
-      { kind: "paragraph", text: "Big-O gives an upper bound on the ratio f(n)/g(n). If the functions are not in the same Theta class, there is no positive lower bound. It is tempting to think the ratio must therefore tend to zero. It can instead keep coming back to one." },
-      { kind: "statement", label: "What actually holds", text: "For positive functions, f ∈ o(g) implies f ∈ O(g) and f ∉ Θ(g). The converse fails in general. It becomes true when f(n)/g(n) has a finite limit." },
-      { kind: "heading", text: "One quantifier apart" },
-      { kind: "paragraph", text: "Negating f ∈ Ω(g) moves the quantifiers: for every c > 0 and every tail, some later term satisfies rₙ < c. Little-o demands a single cutoff after which every term satisfies rₙ < c." },
-      { kind: "equation", text: "f ∉ Ω(g): ∀c > 0, ∀N, ∃n ≥ N with rₙ < c" },
-      { kind: "equation", text: "f ∈ o(g): ∀c > 0, ∃N, ∀n ≥ N, rₙ < c" },
-      { kind: "paragraph", text: "The first says every tail contains some small value; the second says one tail is entirely small. Big-O's upper bound gives no control over how often the ratio returns above a fixed threshold. One later term below 1/2 defeats Ω; it does not make the tail stay below 1/2." },
-      { kind: "heading", text: "Odd and even" },
-      { kind: "statement", label: "Counterexample", text: "Let g(n) = n, and let f(n) = n for odd n and f(n) = 1 for even n. Then f(n) ≤ g(n), so f ∈ O(g). But rₙ = f(n)/g(n) alternates between 1 and 1/n." },
-      { kind: "equation", text: "lim inf rₙ = 0,   lim sup rₙ = 1" },
-      { kind: "paragraph", text: "Theta fails because every even term drops below every proposed positive floor. Little-o fails because every odd term returns to 1. In every tail, the infimum is 0 and the supremum is 1." },
-      { kind: "paragraph", text: "If rₙ → L, a positive limit L gives f ∈ Θ(g) via L/2 ≤ rₙ ≤ 3L/2 eventually. Hence f ∉ Θ(g) forces L = 0, exactly little-o for positive functions. The converse survives once the ratio is allowed to converge." },
+      { kind: "heading", text: "The package, unpacked" },
+      { kind: "paragraph", text: "On the real line the interval [a,b] is both connected and compact, which is why the split is invisible at first. The intermediate value theorem uses connectedness; the extreme value theorem uses compactness." },
+      { kind: "statement", label: "Connectedness", text: "The intermediate value theorem is a theorem about connectedness, not about compactness. The space ℝ is connected but not compact, and IVT holds on ℝ." },
+      { kind: "statement", label: "Compactness", text: "If K is compact and f : K → ℝ is continuous, then f is bounded and attains its maximum and minimum on K." },
+      { kind: "paragraph", text: "In ℝⁿ, “closed and bounded” is equivalent to compactness. Their equivalence with compactness is a finite-dimensional accident. In infinite dimensions it collapses." },
+      { kind: "heading", text: "What fails in infinite dimension?" },
+      { kind: "paragraph", text: "The closed unit ball of an infinite-dimensional normed space is not compact. In ℓ², the orthonormal basis has no convergent subsequence: different basis vectors remain a fixed distance apart." },
+      { kind: "equation", text: "‖eₙ − eₘ‖ = √2  (n ≠ m)" },
+      { kind: "paragraph", text: "The correct response is not to abandon the theorems but to isolate the hypothesis they need and to find other ways of verifying it. That hypothesis is compactness." },
+      { kind: "statement", label: "The next question", text: "Weak topologies, equicontinuity, and minimizing sequences recover enough convergence to make existence proofs possible again." },
     ],
   },
   {
